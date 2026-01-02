@@ -1,0 +1,33 @@
+.text-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  height: 500%;
+  width: 500%;
+  gap: 1dvh;
+  font-family: "Jost";
+  container-type: size;
+}
+
+.quote {
+  overflow-wrap: break-word;
+  font-weight: 200;
+  font-size: 40px;
+  white-space: pre-line;
+  overflow: hidden;
+}
+
+.formatted_meta_txt {
+  overflow-wrap: break-word;
+  font-weight: 100;
+  font-size: 20px;
+  white-space: pre-line;
+}
+
+.time {
+  font-weight: 400;
+  font-size: 20px;
+  white-space: pre-line;
+}
