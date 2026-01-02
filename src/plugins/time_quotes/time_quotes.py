@@ -1,25 +1,34 @@
 from plugins.base_plugin.base_plugin import BasePlugin
+from utils.app_utils import resolve_path
 import datetime
 import logging
-from plugins.time_quotes.quote import (
+from .quote import (
     QuoteSerializer,
-    QuoteMap
+    QuoteMap,
 )
+import os
 
 logger = logging.getLogger(__name__)
+PLUGINS_DIR = resolve_path('plugins')
+TIME_QUOTES_DIR = os.path.join(PLUGINS_DIR, 'time_quotes')
 
 class TimeQuotes(BasePlugin):
     def __init__(self, config, **dependencies):
         super().__init__(config, **dependencies)
         logger.info('Instantiating TimeQuotes')
-        self.quotes_map = QuoteMap(QuoteSerializer.load('/home/quotespi/InkyPi/src/plugins/time_quotes/quotes.pkl'))
+        logger.info('asdf')
+        quotes = QuoteSerializer.load(os.path.join(TIME_QUOTES_DIR, 'quotes.pkl'))
+        logger.info('n quotes: ' + len(quotes))
+        logger.info('Bye')
+        self.quotes_map = QuoteMap(quotes)
+        logger.info('Hello')
 
     def generate_image(self, settings, device_config):
         logger.info('Calling generate image')
         now = datetime.datetime.now().time()
         quote = self.quote_map.quote_for_time(time)
         time_txt = now.strftime('%I:%M %p')
-        quote_txt = self.quote.quote
+        quote_txt = quote.quote
 
         book_txt = quote.book if quote.book else ''
         author_txt = f'({quote.author})' if quote.author else ''

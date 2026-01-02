@@ -3,8 +3,6 @@ import pickle
 from datetime import datetime
 import random
 
-QUOTES_DATA_FN = '/Users/cdavenport/Documents/Projects/QuoteParser/quotes.pkl'
-
 class Quote:
     def __init__(self, quote=None, book=None, author=None, time=None, character=None):
         self.time = time
