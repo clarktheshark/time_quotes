@@ -14,7 +14,7 @@
 .quote {
   overflow-wrap: break-word;
   font-weight: 200;
-  font-size: 40px;
+  font-size: 20px;
   white-space: pre-line;
   overflow: hidden;
 }
@@ -22,12 +22,12 @@
 .formatted_meta_txt {
   overflow-wrap: break-word;
   font-weight: 100;
-  font-size: 20px;
+  font-size: 15px;
   white-space: pre-line;
 }
 
 .time {
   font-weight: 400;
-  font-size: 20px;
+  font-size: 15px;
   white-space: pre-line;
 }

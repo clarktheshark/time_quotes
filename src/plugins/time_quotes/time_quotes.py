@@ -16,24 +16,20 @@ class TimeQuotes(BasePlugin):
     def __init__(self, config, **dependencies):
         super().__init__(config, **dependencies)
         logger.info('Instantiating TimeQuotes')
-        logger.info('asdf')
         quotes = QuoteSerializer.load(os.path.join(TIME_QUOTES_DIR, 'quotes.pkl'))
-        logger.info('n quotes: ' + len(quotes))
-        logger.info('Bye')
-        self.quotes_map = QuoteMap(quotes)
-        logger.info('Hello')
+        self.quote_map = QuoteMap(quotes)
 
     def generate_image(self, settings, device_config):
         logger.info('Calling generate image')
         now = datetime.datetime.now().time()
-        quote = self.quote_map.quote_for_time(time)
+        quote = self.quote_map.quote_for_time(now)
         time_txt = now.strftime('%I:%M %p')
         quote_txt = quote.quote
 
         book_txt = quote.book if quote.book else ''
-        author_txt = f'({quote.author})' if quote.author else ''
-        character_txt = f'{quote.character}, ' if quote.character else ''
-        formatted_meta_txt = f'- {character}{book_txt}{author_txt}'
+        author_txt = f' by {quote.author}' if quote.author else ''
+        character_txt = f'{quote.character} in ' if quote.character else ''
+        formatted_meta_txt = f'- {character_txt}{book_txt}{author_txt}'
         
         image_template_params = {
             "time": time_txt,
@@ -51,4 +47,5 @@ class TimeQuotes(BasePlugin):
             "time_quotes.css",
             image_template_params
         )
+        logger.info('Finished geneating image')
         return image
