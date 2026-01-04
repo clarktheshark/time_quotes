@@ -158,6 +158,7 @@ class PlaylistManager:
 
     @staticmethod
     def should_refresh(latest_refresh, interval_seconds, current_time):
+        return True
         """Determines whether a refresh should occur on the interval and latest refresh time."""
         if not latest_refresh:
             return True  # No previous refresh, so it's time to refresh

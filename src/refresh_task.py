@@ -73,7 +73,12 @@ class RefreshTask:
         while True:
             try:
                 with self.condition:
-                    sleep_time = self.device_config.get_config("plugin_cycle_interval_seconds", default=60*60)
+                    tmp_time = self._get_current_datetime().time()
+                    current_seconds = tmp_time.second
+                    sleep_time = 60 - current_seconds
+
+                    # sleep_time = self.device_config.get_config("plugin_cycle_interval_seconds", default=60*60)
+                    logger.info(f'Refresh sleeping for {sleep_time}')
 
                     # Wait for sleep_time or until notified
                     self.condition.wait(timeout=sleep_time)
@@ -277,8 +282,11 @@ class PlaylistRefresh(RefreshAction):
             logger.info(f"Refreshing plugin instance. | plugin_instance: '{self.plugin_instance.name}'") 
             # Generate a new image
             image = plugin.generate_image(self.plugin_instance.settings, device_config)
-            image.save(plugin_image_path)
-            self.plugin_instance.latest_refresh_time = current_dt.isoformat()
+            if image:
+                image.save(plugin_image_path)
+                self.plugin_instance.latest_refresh_time = current_dt.isoformat()
+            else:
+                logger.error(f'Could not generate image at: {plugin_image_path}')
         else:
             logger.info(f"Not time to refresh plugin instance, using latest image. | plugin_instance: {self.plugin_instance.name}.")
             # Load the existing image from disk

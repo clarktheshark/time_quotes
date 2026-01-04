@@ -1,14 +1,19 @@
 from bs4 import BeautifulSoup 
 import enum
 import csv
-from .quote import (
+from utils.app_utils import resolve_path
+from plugins.time_quotes.quote import (
     Quote,
     QuoteSerializer
 )
 from datetime import datetime
 import os
 
-TIME_QUOTES_DIR = '/home/quotespi/InkyPi/src/plugins/time_quotes'
+ASSETS_DIR = os.path.join(
+    resolve_path('plugins'),
+    'time_quotes',
+    'assets'
+)
 
 def parse_times():
     class Columns(enum.Enum):
@@ -18,7 +23,7 @@ def parse_times():
        AUTHOR = 3
        SUBMITTER = 4
        
-    html_fn = os.path.join(TIME_QUOTES_DIR, 'quotes2.html')
+    html_fn = os.path.join(ASSETS_DIR, 'guardian_quotes.html')
     quotes = []
     with open(html_fn) as f:
         soup = BeautifulSoup(f, features='html.parser')
@@ -52,7 +57,7 @@ def parse_times():
 
 def parse_percy_jackson():
     quotes = []
-    fn = os.path.join(TIME_QUOTES_DIR, '100_percy_jackson_quotes.txt')
+    fn = os.path.join(ASSETS_DIR, '100_percy_jackson_quotes.txt')
     with open(fn) as f:
         lines = f.readlines()
 
@@ -126,7 +131,7 @@ def parse_percy_jackson():
 
 def parse_hunger_games():
     quotes = []
-    fn = os.path.join(TIME_QUOTES_DIR, '100_hunger_games_quotes.txt')
+    fn = os.path.join(ASSETS_DIR, '100_hunger_games_quotes.txt')
     with open(fn) as f:
         lines = f.readlines()
     for line in lines:
@@ -169,7 +174,7 @@ def parse_hunger_games():
     
 def parse_harry_potter():
     quotes = []
-    fn = os.path.join(TIME_QUOTES_DIR, 'Harry_potter_quotes ati.txt')
+    fn = os.path.join(ASSETS_DIR, '100_harry_potter_quotes.txt')
     with open(fn) as f:
         lines = f.readlines()
     for line_idx, line in enumerate(lines):
@@ -202,7 +207,7 @@ def main():
     quotes.extend(parse_hunger_games())
     quotes.extend(parse_percy_jackson())
     quotes.extend(parse_harry_potter())
-    QuoteSerializer.dump(quotes, os.path.join(TIME_QUOTES_DIR, 'quotes.pkl'))
+    QuoteSerializer.dump(quotes, os.path.join(ASSETS_DIR, 'quotes.pkl'))
 
 if __name__ == '__main__':
     main()
